@@ -12,6 +12,7 @@
   --gold-400: #e2c281;
   --gold-500: #d4b26e;
   --gold-600: #b9944d;
+  --logo-bronze: #bf923d;
   --text-white: #ffffff;
   --text-muted: rgba(232, 238, 247, 0.78);
   --border-subtle: rgba(255, 255, 255, 0.11);
@@ -36,6 +37,10 @@ body {
   overflow-x: hidden;
 }
 
+img {
+  max-width: 100%;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -44,6 +49,14 @@ a {
 
 .text-gold {
   color: var(--gold-500);
+}
+
+.brand-word-circle {
+  color: #ffffff;
+}
+
+.brand-word-navigation {
+  color: var(--logo-bronze);
 }
 
 /* ================= ШАПКА САЙТА ================= */
@@ -213,7 +226,7 @@ a {
       rgba(6, 18, 36, 0.82) 0%,
       rgba(10, 26, 52, 0.58) 34%,
       rgba(12, 31, 63, 0.16) 58%,
-      rgb(12, 31, 63) 100%
+      rgba(12, 31, 63, 0.0) 100%
     ),
     linear-gradient(
       180deg,
@@ -250,7 +263,7 @@ a {
 
 .hero-title {
   font-size: clamp(2.35rem, 4.5vw, 3.85rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.13;
   letter-spacing: -0.025em;
   margin-bottom: 22px;
@@ -369,6 +382,293 @@ a {
   width: 1px;
   height: 42px;
   background: var(--border-subtle);
+}
+
+/* ================= РАЗДЕЛ ABOUT US ================= */
+.about-section {
+  position: relative;
+  padding: 110px 0 96px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(212, 178, 110, 0.06) 0%, rgba(9, 24, 43, 0) 42%),
+    linear-gradient(180deg, #071426 0%, #0b1d36 50%, #08162b 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-copy-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.about-lead {
+  font-size: 1.03rem;
+  color: rgba(240, 245, 252, 0.9);
+  line-height: 1.74;
+  margin-bottom: 16px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.about-text {
+  font-size: 0.97rem;
+  color: var(--text-muted);
+  line-height: 1.72;
+  margin-bottom: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Правая витрина: строго по высоте текста слева + тёмный морской градиент поверх фото */
+.about-showcase {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.about-showcase-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--navy-900);
+  border: 1px solid rgba(212, 178, 110, 0.28);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.44);
+}
+
+.about-showcase-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s ease;
+}
+
+.about-showcase-media:hover .about-showcase-img {
+  transform: scale(1.035);
+}
+
+.about-showcase-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 18, 36, 0.59) 0%,
+      rgba(6, 18, 36, 0.1) 46%,
+      rgba(6, 18, 36, 0.8) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(6, 18, 36, 0.32) 0%,
+      rgba(6, 18, 36, 0.0) 38%
+    );
+  pointer-events: none;
+}
+
+/* Подблоки Who We Serve и 4 Simple Steps */
+.about-subblock {
+  margin-top: 56px;
+}
+
+.about-subblock-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.about-subblock-title {
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/* Сетка из 5 карточек Who We Serve с полным акцентным эффектом при наведении */
+.about-serve-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-serve-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 28px 20px;
+  background: linear-gradient(180deg, rgba(16, 38, 72, 0.58) 0%, rgba(10, 25, 48, 0.82) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  color: var(--text-white);
+  cursor: pointer;
+  transition: transform 0.26s ease, border-color 0.26s ease, background 0.26s ease, box-shadow 0.26s ease;
+}
+
+.about-serve-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-500);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 178, 110, 0.2) 0%, rgba(22, 48, 88, 0) 68%),
+    linear-gradient(180deg, rgba(22, 50, 92, 0.9) 0%, rgba(10, 26, 49, 0.96) 100%);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(212, 178, 110, 0.24);
+}
+
+.about-serve-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background: rgba(212, 178, 110, 0.1);
+  border: 1px solid rgba(212, 178, 110, 0.32);
+  color: var(--gold-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.26s ease, background 0.26s ease, border-color 0.26s ease, color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.about-serve-card:hover .about-serve-icon {
+  transform: scale(1.06);
+  background: var(--gold-500);
+  border-color: var(--gold-400);
+  color: var(--navy-950);
+  box-shadow: 0 10px 24px rgba(212, 178, 110, 0.32);
+}
+
+.about-serve-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: rgba(242, 246, 252, 0.96);
+  line-height: 1.44;
+  max-width: 205px;
+}
+
+/* Сетка из 4 шагов Get Insured in 4 Simple Steps */
+.about-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-step-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  background: rgba(12, 29, 55, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.about-step-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+}
+
+.about-step-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.about-step-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gold-500);
+  background: rgba(212, 178, 110, 0.12);
+  border: 1px solid var(--border-gold);
+  padding: 5px 10px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.about-step-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 178, 110, 0.42) 0%, rgba(212, 178, 110, 0.05) 100%);
+}
+
+.about-step-check {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(212, 178, 110, 0.16);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-500);
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-step-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.about-step-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .about-serve-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .about-showcase-media {
+    height: 330px;
+    min-height: 330px;
+  }
+
+  .about-serve-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .about-section {
+    padding: 80px 0 70px;
+  }
+
+  .about-showcase-media {
+    height: 250px;
+    min-height: 250px;
+  }
+
+  .about-serve-grid,
+  .about-steps-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ================= ГЛАВНАЯ: 2 КАРТОЧКИ CORE MARINE INSURANCE ================= */
@@ -534,6 +834,334 @@ a {
 .btn-link-subtle:hover {
   color: var(--gold-500);
   border-bottom-color: var(--gold-500);
+}
+
+/* ================= РАЗДЕЛ ADVANTAGES (КОМПАКТНЫЙ МАКЕТ СО ШТУРВАЛОМ И КОМПАСОМ) ================= */
+.advantages-section {
+  position: relative;
+  padding: 54px 0 0;
+  background-color: #0a192c;
+  background-image: radial-gradient(circle at 50% 52%, rgba(28, 54, 88, 0.3) 0%, rgba(10, 25, 44, 0.98) 60%);
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+/* Центральный заголовок WHY CIRCLENAVIGATION */
+.adv-hero-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 28px;
+}
+
+.adv-main-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  line-height: 1.16;
+  margin: 0;
+}
+
+/* Трёхколоночная сетка: широкие текстовые колонки + компактная ось со штурвалом */
+.adv-three-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+  padding-bottom: 34px;
+}
+
+.adv-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.adv-col-header {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--logo-bronze);
+  padding-bottom: 7px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(191, 146, 61, 0.38);
+}
+
+.adv-col-header--circle {
+  color: #ffffff;
+}
+
+.adv-col-header--navigation {
+  color: var(--logo-bronze);
+}
+
+.adv-pillar-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.adv-pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.adv-pillar-row:hover {
+  background-color: rgba(212, 178, 110, 0.045);
+}
+
+.adv-col--right .adv-pillar-row:last-child {
+  border-bottom: none;
+}
+
+.adv-pillar-letter {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold-500);
+  transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.adv-pillar-row:hover .adv-pillar-letter {
+  color: var(--gold-400);
+  text-shadow: 0 0 12px rgba(212, 178, 110, 0.35);
+}
+
+.adv-pillar-dash {
+  width: 8px;
+  height: 1px;
+  background: rgba(190, 205, 224, 0.42);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.adv-pillar-row:hover .adv-pillar-dash {
+  background: var(--gold-500);
+}
+
+.adv-pillar-text {
+  margin: 0;
+  flex: 1;
+  font-size: 0.87rem;
+  line-height: 1.38;
+  color: rgba(208, 220, 235, 0.82);
+}
+
+.adv-pillar-text strong {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+/* Компактная карточка заявки под колонкой CIRCLE */
+.adv-cta-box {
+  margin-top: 46px;
+  padding: 15px 18px;
+  background: linear-gradient(135deg, rgba(18, 37, 61, 0.84) 0%, rgba(12, 26, 45, 0.92) 100%);
+  border: 1px solid rgba(132, 156, 185, 0.24);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 10px;
+}
+
+.adv-cta-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: rgba(192, 206, 224, 0.8);
+  margin-bottom: 11px;
+}
+
+.adv-cta-dot {
+  color: var(--gold-500);
+}
+
+.adv-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--gold-500);
+  color: #081526;
+  font-size: 0.79rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(212, 178, 110, 0.2);
+}
+
+.adv-cta-btn:hover {
+  background: var(--gold-400);
+  color: #081526;
+  transform: translateY(-1px);
+}
+
+/* Центральная ось со штурвалом, компасом и вертикальными золотыми линиями */
+.adv-center-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.adv-axis-line {
+  width: 1px;
+  flex: 1;
+  min-height: 28px;
+}
+
+.adv-axis-line--top {
+  background: linear-gradient(180deg, rgba(212, 178, 110, 0.18) 0%, rgba(212, 178, 110, 0.65) 100%);
+  margin-bottom: 10px;
+}
+
+.adv-axis-line--bottom {
+  background: linear-gradient(180deg, rgba(212, 178, 110, 0.65) 0%, rgba(212, 178, 110, 0.18) 100%);
+  margin-top: 10px;
+}
+
+.adv-wheel-wrap {
+  width: 252px;
+  height: 252px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.adv-wheel-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.adv-axis-caption {
+  margin-top: 8px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(182, 181, 168, 0.68);
+}
+
+/* Компактная нижняя полоса Global Marine Underwriters • A-Rated Security • 24/7 Casualty Response */
+.adv-bottom-bar {
+  background-color: #13233a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 11px 0;
+}
+
+.adv-bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(186, 201, 220, 0.78);
+}
+
+.adv-bottom-dot {
+  color: var(--gold-500);
+}
+
+@media (max-width: 1399px) {
+  .adv-three-col {
+    grid-template-columns: minmax(0, 1fr) 238px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .adv-wheel-wrap {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .adv-three-col {
+    grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .adv-pillar-text {
+    font-size: 0.75rem;
+    line-height: 1.36;
+  }
+
+  .adv-wheel-wrap {
+    width: 194px;
+    height: 194px;
+  }
+}
+
+@media (max-width: 991px) {
+  .adv-three-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .adv-center-axis {
+    grid-column: 1 / -1;
+    order: -1;
+    padding: 0 0 6px;
+  }
+
+  .adv-axis-line {
+    display: none;
+  }
+
+  .adv-wheel-wrap {
+    width: 196px;
+    height: 196px;
+  }
+}
+
+@media (max-width: 767px) {
+  .advantages-section {
+    padding-top: 44px;
+  }
+
+  .adv-hero-heading {
+    margin-bottom: 22px;
+  }
+
+  .adv-three-col {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-bottom: 28px;
+  }
+
+  .adv-wheel-wrap {
+    width: 184px;
+    height: 184px;
+  }
+
+  .adv-bottom-inner {
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .adv-bottom-dot {
+    display: none;
+  }
 }
 
 /* ================= ОТДЕЛЬНЫЕ СТРАНИЦЫ УСЛУГ (H&M И P&I) ================= */
