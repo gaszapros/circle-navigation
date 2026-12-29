@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="navy">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +18,20 @@
   <link rel="stylesheet" href="css/aos.css" />
 
   <!-- Основные стили проекта -->
-  <link rel="stylesheet" href="css/style.css?v=20" />
+  <script>
+    (function () {
+      try {
+        var valid = ['navy', 'graphite', 'emerald', 'petrol', 'espresso', 'bordeaux', 'arctic', 'sand'];
+        var saved = localStorage.getItem('cn_color_theme');
+        if (saved && valid.indexOf(saved) !== -1) {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'navy');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=33" />
 </head>
 <body>
 
@@ -27,14 +40,176 @@
     <div class="container">
       <nav class="navbar-wrap">
         <a href="index.html" class="brand-logo" aria-label="Circle Navigation Insurance">
-          <img src="images/logo.png" alt="Circle Navigation Insurance" class="brand-logo-img" />
+          <img src="images/logo.png" alt="Circle Navigation Insurance" class="brand-logo-img brand-logo-img--dark" />
+          <img src="images/logo-light.png" alt="Circle Navigation Insurance" class="brand-logo-img brand-logo-img--light" />
         </a>
 
         <ul class="site-menu" id="siteMenu">
-          <li><a href="index.html#about">About us</a></li>
-          <li><a href="index.html#services" class="active">Services</a></li>
-          <li><a href="index.html#advantages">Advantages</a></li>
-          <li><a href="index.html#contacts">Contacts</a></li>
+          <li><a href="#about">About us</a></li>
+          <li class="nav-item-dropdown" id="servicesDropdownItem">
+            <a
+              href="index.html#services"
+              class="services-dropdown-trigger"
+              id="servicesDropdownTrigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span>Services</span>
+              <svg class="services-dropdown-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+
+            <!-- Выпадающее мега-меню Services -->
+            <div class="services-mega-menu" id="servicesMegaMenu" role="menu" aria-label="Services Menu">
+              <div class="services-mega-grid">
+                <!-- Левая колонка: CORE MARINE INSURANCE (7 сервисов) -->
+                <div class="services-mega-col services-mega-col--core">
+                  <div class="services-mega-heading">CORE MARINE INSURANCE</div>
+                  <ul class="services-mega-list">
+                    <li>
+                      <a href="hull-and-machinery.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="5" r="2.3"/>
+                            <line x1="12" y1="7.3" x2="12" y2="21"/>
+                            <path d="M5 13H3a9 9 0 0 0 18 0h-2"/>
+                            <line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Hull &amp; Machinery (H&amp;M)</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="protection-and-indemnity.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Protection &amp; Indemnity (P&amp;I)</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="marine-cargo-insurance.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Marine Cargo Insurance</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="freight-insurance.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="6" width="13" height="10" rx="1.5"/>
+                            <path d="M15 9h4l3 3v4h-7V9z"/>
+                            <circle cx="6.5" cy="17.5" r="1.8"/>
+                            <circle cx="18.5" cy="17.5" r="1.8"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Freight Insurance</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="charterers-liability.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Charterers&rsquo; Liability</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="loss-of-hire.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="11" r="7.5"/>
+                            <polyline points="12 7.5 12 11 14.8 12.5"/>
+                            <path d="M4 21c2 .7 4-.7 6 0s4-.7 6 0 4-.7 6 0"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Loss of Hire / Delay in Start-up</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="freight-forwarders-nvocc.html" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="13" rx="2"/>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <line x1="3" y1="13" x2="21" y2="13"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Freight Forwarders / NVOCC / Logistics Liability</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Правая колонка: ADDITIONAL SERVICES (3 направления + кнопки) -->
+                <div class="services-mega-col services-mega-col--aux">
+                  <div class="services-mega-heading">ADDITIONAL SERVICES</div>
+                  <ul class="services-mega-list">
+                    <li>
+                      <a href="auxiliary-services.html#surveying" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <line x1="21" y1="21" x2="16.2" y2="16.2"/>
+                            <line x1="11" y1="8.5" x2="11" y2="13.5"/>
+                            <line x1="8.5" y1="11" x2="13.5" y2="11"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Marine Surveying &amp; Inspections</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="auxiliary-services.html#correspondent" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Correspondent Sourcing &amp; Claims Support</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="auxiliary-services.html#advisory" class="mega-menu-item" role="menuitem">
+                        <span class="mega-item-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                          </svg>
+                        </span>
+                        <span class="mega-item-label">Risk &amp; Clause Advisory</span>
+                      </a>
+                    </li>
+                  </ul>
+
+                  <div class="services-mega-actions">
+                    <a href="#services" class="mega-btn-view-all" data-close-mega="true">
+                      View All Services <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#application" class="mega-link-submit" data-modal-open="application">
+                      Submit Application
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="#advantages">Advantages</a></li>
+          <li><a href="#contacts">Contacts</a></li>
           <li>
             <a href="#verification" class="portal-link">
               Verification portal
@@ -46,12 +221,12 @@
         </ul>
 
         <div class="header-actions">
-<!--          <button class="lang-switch" type="button" aria-label="Language switcher">-->
-<!--            <span>EN</span>-->
-<!--            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">-->
-<!--              <path d="M6 9l6 6 6-6"/>-->
-<!--            </svg>-->
-<!--          </button>-->
+          <button class="lang-switch" type="button" aria-label="Language switcher">
+            <span>EN</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
           <a href="#claim" class="btn-claim">REPORT A CLAIM</a>
           <button class="burger-btn" id="burgerBtn" type="button" aria-label="Toggle Menu">
             <span></span><span></span><span></span>
@@ -83,7 +258,7 @@
         </p>
 
         <div class="hero-cta-group">
-          <a href="#application" class="btn-primary-gold">Submit Application</a>
+          <a href="#application" class="btn-primary-gold" data-modal-open="application">Submit Application</a>
           <a href="#services" class="btn-secondary-glass">View Services</a>
         </div>
       </div>
@@ -92,7 +267,7 @@
       <div class="hero-stats-bar">
         <div class="stat-item">
           <div class="stat-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.8">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="12" cy="12" r="9"/>
               <path d="M12 7v5l3 2"/>
             </svg>
@@ -107,7 +282,7 @@
 
         <div class="stat-item">
           <div class="stat-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.8">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               <path d="M9 12l2 2 4-4"/>
             </svg>
@@ -122,7 +297,7 @@
 
         <div class="stat-item">
           <div class="stat-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.8">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
           </div>
@@ -300,128 +475,250 @@
     </div>
   </section>
 
-  <!-- ================= СЕКЦИЯ С ГЛАВНЫМИ СЕРВИСАМИ (CORE MARINE INSURANCE) ================= -->
+  <!-- ================= СЕКЦИЯ С СЕРВИСАМИ (8 КАРТОЧЕК + CTA-БАННЕР) ================= -->
   <section class="services-section" id="services">
-    <div class="container">
-      <div class="services-header">
-        <div class="eyebrow-tag">
-          <span class="eyebrow-line"></span>
-          <span>CORE MARINE INSURANCE</span>
-        </div>
-        <h2 class="section-title">
-          Our Core <span class="text-gold">Services</span>
-        </h2>
-        <p class="section-lead">
-          Dedicated physical damage and third-party liability insurance programs tailored for shipowners,
-          fleet operators, and charterers worldwide.
+    <!-- Декоративная фоновая роза компаса справа сверху как на макете -->
+    <div class="services-compass-watermark" aria-hidden="true">
+      <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="210" cy="210" r="196" stroke="currentColor" stroke-width="1"/>
+        <circle cx="210" cy="210" r="162" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <circle cx="210" cy="210" r="118" stroke="currentColor" stroke-width="1"/>
+        <circle cx="210" cy="210" r="56" stroke="currentColor" stroke-width="0.9"/>
+        <line x1="210" y1="4" x2="210" y2="416" stroke="currentColor" stroke-width="0.9"/>
+        <line x1="4" y1="210" x2="416" y2="210" stroke="currentColor" stroke-width="0.9"/>
+        <line x1="64" y1="64" x2="356" y2="356" stroke="currentColor" stroke-width="0.7"/>
+        <line x1="356" y1="64" x2="64" y2="356" stroke="currentColor" stroke-width="0.7"/>
+        <polygon points="210,32 226,194 210,178 194,194" stroke="currentColor" stroke-width="1" fill="none"/>
+        <polygon points="210,388 226,226 210,242 194,226" stroke="currentColor" stroke-width="1" fill="none"/>
+        <polygon points="388,210 226,226 242,210 226,194" stroke="currentColor" stroke-width="1" fill="none"/>
+        <polygon points="32,210 194,226 178,210 194,194" stroke="currentColor" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="container services-container">
+      <!-- Центральный заголовок раздела -->
+      <div class="services-header services-header--centered">
+        <div class="services-kicker">CORE MARINE INSURANCE &amp; SERVICES</div>
+        <h2 class="services-main-title">Our Marine Insurance &amp; Operational Services</h2>
+        <p class="services-subtitle">
+          Core underwriting lines and port-level operational support. Select any line for full coverage scope.
         </p>
       </div>
 
-      <div class="row g-4 align-items-stretch">
-        <!-- Карточка 1: Hull & Machinery (H&M) -->
-        <div class="col-lg-6">
-          <article class="core-service-card">
-            <div class="core-service-visual">
-              <img src="images/Hull.jpeg" alt="Hull &amp; Machinery (H&amp;M) Vessel" class="core-service-img core-service-img--hm" />
-<!--              <span class="core-badge">01 / CORE MARINE INSURANCE</span>-->
-            </div>
+      <!-- Сетка 4x2 из 8 сервисов -->
+      <div class="services-grid-8">
+        <!-- 1. Hull & Machinery (H&M) -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 6h6v4h-6z"/>
+              <path d="M11 10h14v5H11z"/>
+              <path d="M18 13v13"/>
+              <path d="M7 18l11-4 11 4-3.2 8.5H10.2L7 18z"/>
+              <path d="M4 29.5c2.4 1.3 4.8-1.3 7.2 0s4.8-1.3 7.2 0 4.8-1.3 7.2 0 4.4-1.1 6.4 0"/>
+              <path d="M6 33c2.4 1.1 4.8-1.1 7.2 0s4.8-1.1 7.2 0 4.8-1.1 7.2 0"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Hull &amp; Machinery (H&amp;M)</h3>
+          <p class="srv-card-desc">
+            Agreed value physical damage, machinery breakdown, collision, and salvage protection.
+          </p>
+          <a href="hull-and-machinery.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-            <div class="core-service-body">
-              <div class="core-service-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 20c2 .8 4-.8 6 0s4-.8 6 0 4-.8 6 0"/>
-                  <path d="M4 17l-1-5 9-3 9 3-1 5"/>
-                  <path d="M12 4v5"/>
-                  <path d="M8 9V6h8v3"/>
-                </svg>
-              </div>
+        <!-- 2. Protection & Indemnity (P&I) -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 5L7 8.5v7.8c0 6.2 4 10.6 9 12.7 5-2.1 9-6.5 9-12.7V8.5L16 5z"/>
+              <circle cx="16" cy="11.2" r="1.6"/>
+              <line x1="16" y1="12.8" x2="16" y2="21.5"/>
+              <line x1="13" y1="15.2" x2="19" y2="15.2"/>
+              <path d="M12.2 18.8a3.8 3.8 0 0 0 7.6 0"/>
+              <path d="M18 32c5.5 0 10.5-2.4 13-6.5-2.5.4-5.2.2-7.5-.7"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Protection &amp; Indemnity (P&amp;I)</h3>
+          <p class="srv-card-desc">
+            Third-party liabilities, crew claims, cargo liability, pollution, and statutory Blue Cards.
+          </p>
+          <a href="protection-and-indemnity.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-              <h3 class="core-service-title">Hull &amp; Machinery (H&amp;M)</h3>
-              <p class="core-service-desc">
-                Coverage for vessel hull, main engines, machinery, and onboard equipment.
-              </p>
+        <!-- 3. Marine Cargo Insurance -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="4" x2="18" y2="8"/>
+              <path d="M18 8a2.2 2.2 0 1 1-2 3.1"/>
+              <line x1="18" y1="12.5" x2="9" y2="18"/>
+              <line x1="18" y1="12.5" x2="27" y2="18"/>
+              <rect x="6" y="18" width="24" height="13" rx="1.6"/>
+              <line x1="11" y1="20.8" x2="11" y2="28.2"/>
+              <line x1="15.6" y1="20.8" x2="15.6" y2="28.2"/>
+              <line x1="20.4" y1="20.8" x2="20.4" y2="28.2"/>
+              <line x1="25" y1="20.8" x2="25" y2="28.2"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Marine Cargo Insurance</h3>
+          <p class="srv-card-desc">
+            Transit cover under ICC A, B, and C clauses for sea, river, and multimodal routes.
+          </p>
+          <a href="marine-cargo-insurance.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-              <div class="core-service-highlights">
-                <span>Shipowners &amp; Fleet Operators</span>
-                <span>Bareboat Charterers</span>
-                <span>Trading Profiles</span>
-              </div>
+        <!-- 4. Freight Insurance -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 5h14l5 5v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+              <polyline points="21 5 21 10 26 10"/>
+              <line x1="9.5" y1="13" x2="17.5" y2="13"/>
+              <line x1="9.5" y1="17" x2="15.5" y2="17"/>
+              <path d="M9.5 22.5h8l1.6-2.5H11z"/>
+              <circle cx="25.5" cy="24.5" r="5.5"/>
+              <path d="M25.5 21.8v5.4"/>
+              <path d="M27.2 22.9c-.4-.5-1-.7-1.7-.7-1 0-1.7.5-1.7 1.2 0 1.5 3.4.8 3.4 2.4 0 .7-.7 1.2-1.7 1.2-.8 0-1.4-.3-1.8-.8"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Freight Insurance</h3>
+          <p class="srv-card-desc">
+            Protection for freight at risk, time-charter hire loss, and deadfreight.
+          </p>
+          <a href="freight-insurance.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-              <div class="core-service-actions">
-                <a href="hull-and-machinery.html" class="btn-primary-gold">
-                  Explore Coverage &rarr;
-                </a>
-<!--                <a href="#application" class="btn-link-subtle">Submit Application</a>-->
-              </div>
-            </div>
-          </article>
-        </div>
+        <!-- 5. Charterers’ Liability -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 5h13l4 4v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+              <polyline points="20 5 20 9 24 9"/>
+              <line x1="9.5" y1="12.5" x2="18.5" y2="12.5"/>
+              <line x1="9.5" y1="16.5" x2="16.5" y2="16.5"/>
+              <line x1="9.5" y1="20.5" x2="14.5" y2="20.5"/>
+              <circle cx="25" cy="24" r="5"/>
+              <circle cx="25" cy="24" r="1.6"/>
+              <line x1="25" y1="17" x2="25" y2="19"/>
+              <line x1="25" y1="29" x2="25" y2="31"/>
+              <line x1="18" y1="24" x2="20" y2="24"/>
+              <line x1="30" y1="24" x2="32" y2="24"/>
+              <line x1="20.1" y1="19.1" x2="21.5" y2="20.5"/>
+              <line x1="28.5" y1="27.5" x2="29.9" y2="28.9"/>
+              <line x1="29.9" y1="19.1" x2="28.5" y2="20.5"/>
+              <line x1="21.5" y1="27.5" x2="20.1" y2="28.9"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Charterers&rsquo; Liability</h3>
+          <p class="srv-card-desc">
+            Damage to Hull (DTH), bunker quality, cargo liabilities, and charterparty exposures.
+          </p>
+          <a href="charterers-liability.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-        <!-- Карточка 2: Protection & Indemnity (P&I) -->
-        <div class="col-lg-6">
-          <article class="core-service-card">
-            <div class="core-service-visual">
-              <img src="images/Protection.jpeg" alt="Protection &amp; Indemnity (P&amp;I) Vessel" class="core-service-img core-service-img--pi" />
-<!--              <span class="core-badge">02 / CORE MARINE INSURANCE</span>-->
-            </div>
+        <!-- 6. Loss of Hire / DSU -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="14.5" r="8"/>
+              <polyline points="13.5 10.2 13.5 14.5 16.5 16.2"/>
+              <rect x="16" y="18" width="14.5" height="12.5" rx="1.8"/>
+              <line x1="16" y1="22" x2="30.5" y2="22"/>
+              <line x1="20" y1="16.5" x2="20" y2="19.5"/>
+              <line x1="26.5" y1="16.5" x2="26.5" y2="19.5"/>
+              <line x1="20" y1="27.8" x2="20" y2="25.5"/>
+              <line x1="23.3" y1="27.8" x2="23.3" y2="24.3"/>
+              <line x1="26.6" y1="27.8" x2="26.6" y2="23.5"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Loss of Hire / DSU</h3>
+          <p class="srv-card-desc">
+            Daily hire indemnity and project Delay in Start-up (DSU) following insured casualties.
+          </p>
+          <a href="loss-of-hire.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-            <div class="core-service-body">
-              <div class="core-service-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-              </div>
+        <!-- 7. Freight Forwarders & NVOCC -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="18" r="6.8"/>
+              <ellipse cx="18" cy="18" rx="3.2" ry="6.8"/>
+              <line x1="11.4" y1="18" x2="24.6" y2="18"/>
+              <rect x="5" y="6" width="7.5" height="5.2" rx="1"/>
+              <rect x="23.5" y="6" width="7.5" height="5.2" rx="1"/>
+              <rect x="5" y="24.8" width="7.5" height="5.2" rx="1"/>
+              <rect x="23.5" y="24.8" width="7.5" height="5.2" rx="1"/>
+              <path d="M14.5 8.6h7"/>
+              <polyline points="19.8 6.9 21.6 8.6 19.8 10.3"/>
+              <line x1="10.5" y1="11.2" x2="13.2" y2="13.6"/>
+              <line x1="25.5" y1="11.2" x2="22.8" y2="13.6"/>
+              <line x1="10.5" y1="24.8" x2="13.2" y2="22.4"/>
+              <line x1="25.5" y1="24.8" x2="22.8" y2="22.4"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title">Freight Forwarders &amp; NVOCC</h3>
+          <p class="srv-card-desc">
+            HBL cargo liability, Errors &amp; Omissions (E&amp;O), and logistics operator coverage.
+          </p>
+          <a href="freight-forwarders-nvocc.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
 
-              <h3 class="core-service-title">Protection &amp; Indemnity (P&amp;I)</h3>
-              <p class="core-service-desc">
-                Third-party liability protection for shipowners and operators covering crew, cargo,
-                pollution, and port-related claims.
-              </p>
-
-              <div class="core-service-highlights">
-                <span>Shipowners &amp; Fleet Operators</span>
-                <span>Bareboat &amp; Time Charterers</span>
-                <span>Port &amp; Offshore Operators</span>
-              </div>
-
-              <div class="core-service-actions">
-                <a href="protection-and-indemnity.html" class="btn-primary-gold">
-                  Explore Coverage &rarr;
-                </a>
-<!--                <a href="#application" class="btn-link-subtle">Submit Application</a>-->
-              </div>
-            </div>
-          </article>
-        </div>
+        <!-- 8. Auxiliary Services -->
+        <article class="srv-card">
+          <div class="srv-card-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="15.5" cy="15.5" r="8.5"/>
+              <polygon points="18.6 12.4 16.9 16.9 12.4 18.6 14.1 14.1 18.6 12.4"/>
+              <line x1="21.6" y1="21.6" x2="29.5" y2="29.5"/>
+              <path d="M24 7.5h6v7"/>
+              <line x1="25.5" y1="10.5" x2="28.5" y2="10.5"/>
+            </svg>
+          </div>
+          <h3 class="srv-card-title srv-card-title--aux">Auxiliary Services</h3>
+          <p class="srv-card-desc">
+            Marine Surveying &amp; Inspections, Correspondent Sourcing &amp; Claims Support, Risk &amp; Clause Advisory.
+          </p>
+          <a href="auxiliary-services.html" class="srv-card-link">
+            Explore <span class="srv-card-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
       </div>
 
-      <!-- Нижняя полоса гарантий из макета услуг -->
-      <div class="trust-strip mt-5">
-        <div class="trust-strip-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.9">
-            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-          </svg>
-          <span>24/7 Global Claims Response</span>
+      <!-- Нижний CTA-баннер раздела Services как на макете -->
+      <div class="services-cta-banner">
+        <div class="services-cta-copy">
+          <h3 class="services-cta-title">Ready to secure your maritime assets?</h3>
+          <div class="services-cta-meta">
+            <span>Global Marine Underwriters</span>
+            <span class="services-cta-dot" aria-hidden="true">&bull;</span>
+            <span>A-Rated Security</span>
+            <span class="services-cta-dot" aria-hidden="true">&bull;</span>
+            <span>24/7 Casualty Support</span>
+          </div>
         </div>
-        <span class="trust-dot"></span>
-        <div class="trust-strip-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.9">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          <span>Full Cover Solutions</span>
-        </div>
-        <span class="trust-dot"></span>
-        <div class="trust-strip-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4B26E" stroke-width="1.9">
-            <path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>
-          </svg>
-          <span>Underwritten by A-Rated Securities</span>
+        <div class="services-cta-action">
+          <a href="#contacts" class="services-cta-btn" data-modal-open="application">
+            Submit Application <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- ================= РАЗДЕЛ ADVANTAGES ================= -->
   <section class="advantages-section" id="advantages">
@@ -487,7 +784,7 @@
               <span class="adv-cta-dot" aria-hidden="true">&bull;</span>
               <span>Online Verification Portal</span>
             </div>
-            <a href="#contacts" class="adv-cta-btn">
+            <a href="#contacts" class="adv-cta-btn" data-modal-open="application">
               Submit Application <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -600,9 +897,183 @@
     </div>
   </section>
 
+  <!-- ================= ИНТЕРАКТИВНЫЕ МОДАЛЬНЫЕ ОКНА ДЛЯ ВСЕХ КНОПОК САЙТА ================= -->
+  <div class="cn-modal-backdrop" id="cnModalBackdrop" aria-hidden="true">
+    <!-- 1. Submit Application Modal -->
+    <div class="cn-modal-dialog" id="cnModal-application" role="dialog" aria-modal="true" aria-labelledby="cnAppModalTitle" hidden>
+      <div class="cn-modal-header">
+        <div>
+          <span class="cn-modal-kicker">UNDERWRITING DESK</span>
+          <h3 class="cn-modal-title" id="cnAppModalTitle">Submit Insurance Application</h3>
+        </div>
+        <button type="button" class="cn-modal-close" data-modal-close aria-label="Close modal">&times;</button>
+      </div>
+      <form class="cn-modal-form" data-cn-form="application">
+        <div class="cn-form-grid">
+          <div class="cn-form-field">
+            <label for="appCompany">Company / Assured Name *</label>
+            <input type="text" id="appCompany" name="company" required placeholder="e.g. Baltic Maritime Shipping Ltd." />
+          </div>
+          <div class="cn-form-field">
+            <label for="appEmail">Corporate Email *</label>
+            <input type="email" id="appEmail" name="email" required placeholder="underwriting@company.com" />
+          </div>
+          <div class="cn-form-field">
+            <label for="appLine">Coverage / Service Line *</label>
+            <select id="appLine" name="service_line" required>
+              <option value="Hull & Machinery (H&M)">Hull &amp; Machinery (H&amp;M)</option>
+              <option value="Protection & Indemnity (P&I)">Protection &amp; Indemnity (P&amp;I)</option>
+              <option value="Marine Cargo Insurance">Marine Cargo Insurance</option>
+              <option value="Freight Insurance">Freight Insurance</option>
+              <option value="Charterers' Liability">Charterers&rsquo; Liability</option>
+              <option value="Loss of Hire / Delay in Start-up">Loss of Hire / Delay in Start-up</option>
+              <option value="Freight Forwarders / NVOCC / Logistics Liability">Freight Forwarders / NVOCC / Logistics Liability</option>
+              <option value="Auxiliary Services">Auxiliary Services (Survey / Correspondent / Advisory)</option>
+            </select>
+          </div>
+          <div class="cn-form-field">
+            <label for="appVessel">Vessel Name / IMO or Cargo Details</label>
+            <input type="text" id="appVessel" name="vessel" placeholder="e.g. MV NORDIC STAR / IMO 9456123" />
+          </div>
+        </div>
+        <div class="cn-form-field">
+          <label for="appNotes">Trading Area &amp; Operational Notes</label>
+          <textarea id="appNotes" name="notes" rows="3" placeholder="Specify trading limits, target inception date, or required limits..."></textarea>
+        </div>
+        <div class="cn-form-footer">
+          <span class="cn-form-note">Direct response from our underwriting desk within 24 hours.</span>
+          <button type="submit" class="btn-primary-gold cn-modal-submit">Send Application &rarr;</button>
+        </div>
+        <div class="cn-form-feedback" hidden></div>
+      </form>
+    </div>
+
+    <!-- 2. Report a Claim Modal -->
+    <div class="cn-modal-dialog" id="cnModal-claim" role="dialog" aria-modal="true" aria-labelledby="cnClaimModalTitle" hidden>
+      <div class="cn-modal-header">
+        <div>
+          <span class="cn-modal-kicker">24/7 EMERGENCY CASUALTY RESPONSE</span>
+          <h3 class="cn-modal-title" id="cnClaimModalTitle">Report a Marine Claim</h3>
+        </div>
+        <button type="button" class="cn-modal-close" data-modal-close aria-label="Close modal">&times;</button>
+      </div>
+      <form class="cn-modal-form" data-cn-form="claim">
+        <div class="cn-form-grid">
+          <div class="cn-form-field">
+            <label for="claimPolicy">Policy / Certificate Number *</label>
+            <input type="text" id="claimPolicy" name="policy" required placeholder="e.g. CN-2026-HM-00482" />
+          </div>
+          <div class="cn-form-field">
+            <label for="claimVessel">Vessel Name &amp; Current Port / Position *</label>
+            <input type="text" id="claimVessel" name="vessel_port" required placeholder="e.g. MV SEA HORIZON — Port of Rotterdam" />
+          </div>
+          <div class="cn-form-field">
+            <label for="claimContact">Contact Person &amp; 24/7 Phone *</label>
+            <input type="text" id="claimContact" name="contact" required placeholder="+44 / +357 ... (DPA or Master)" />
+          </div>
+          <div class="cn-form-field">
+            <label for="claimDate">Date &amp; Time of Incident (UTC) *</label>
+            <input type="text" id="claimDate" name="incident_date" required placeholder="DD/MM/YYYY HH:MM UTC" />
+          </div>
+        </div>
+        <div class="cn-form-field">
+          <label for="claimDesc">Brief Description of Casualty / Required Assistance *</label>
+          <textarea id="claimDesc" name="description" rows="3" required placeholder="Nature of incident, survey or correspondent assistance required..."></textarea>
+        </div>
+        <div class="cn-form-footer">
+          <span class="cn-form-note">Urgent notifications are routed straight to the 24/7 duty claims handler.</span>
+          <button type="submit" class="btn-primary-gold cn-modal-submit">Dispatch Claim Notice &rarr;</button>
+        </div>
+        <div class="cn-form-feedback" hidden></div>
+      </form>
+    </div>
+
+    <!-- 3. Online Verification Portal Modal -->
+    <div class="cn-modal-dialog" id="cnModal-verification" role="dialog" aria-modal="true" aria-labelledby="cnVerifyModalTitle" hidden>
+      <div class="cn-modal-header">
+        <div>
+          <span class="cn-modal-kicker">CERTIFICATE AUTHENTICATION</span>
+          <h3 class="cn-modal-title" id="cnVerifyModalTitle">Online Verification Portal</h3>
+        </div>
+        <button type="button" class="cn-modal-close" data-modal-close aria-label="Close modal">&times;</button>
+      </div>
+      <form class="cn-modal-form" data-cn-form="verification">
+        <p class="cn-verify-intro">
+          Verify the authenticity and active status of Insurance Policies, Blue Cards, and MLC Financial Security Certificates issued by Circle Navigation Insurance.
+        </p>
+        <div class="cn-form-grid">
+          <div class="cn-form-field">
+            <label for="verifyCert">Certificate / Policy Number *</label>
+            <input type="text" id="verifyCert" name="cert_no" required placeholder="e.g. CN-2026-PI-01094" />
+          </div>
+          <div class="cn-form-field">
+            <label for="verifyImo">Vessel IMO Number (Optional)</label>
+            <input type="text" id="verifyImo" name="imo" placeholder="7-digit IMO number" />
+          </div>
+        </div>
+        <div class="cn-form-footer">
+          <span class="cn-form-note">For port state control, flag authorities, charterers, and counterparties.</span>
+          <button type="submit" class="btn-primary-gold cn-modal-submit">Verify Certificate &rarr;</button>
+        </div>
+        <div class="cn-form-feedback" hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= КОМПАКТНАЯ ПЛАШКА ВЫБОРА ЦВЕТОВОЙ ГАММЫ ================= -->
+  <div class="theme-switcher" id="themeSwitcher">
+    <div class="theme-switcher-popover" id="themePopover" role="dialog" aria-label="Color themes">
+      <div class="theme-options-grid" role="radiogroup" aria-label="Themes">
+        <button type="button" class="theme-option-btn active" role="radio" aria-checked="true" data-theme-choice="navy" data-theme-short="Navy">
+          <span class="theme-dot theme-dot--navy" aria-hidden="true"></span>
+          <span class="theme-label">Navy</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="graphite" data-theme-short="Graphite">
+          <span class="theme-dot theme-dot--graphite" aria-hidden="true"></span>
+          <span class="theme-label">Graphite</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="emerald" data-theme-short="Emerald">
+          <span class="theme-dot theme-dot--emerald" aria-hidden="true"></span>
+          <span class="theme-label">Emerald</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="petrol" data-theme-short="Petrol">
+          <span class="theme-dot theme-dot--petrol" aria-hidden="true"></span>
+          <span class="theme-label">Petrol</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="espresso" data-theme-short="Espresso">
+          <span class="theme-dot theme-dot--espresso" aria-hidden="true"></span>
+          <span class="theme-label">Espresso</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="bordeaux" data-theme-short="Bordeaux">
+          <span class="theme-dot theme-dot--bordeaux" aria-hidden="true"></span>
+          <span class="theme-label">Bordeaux</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="arctic" data-theme-short="Arctic">
+          <span class="theme-dot theme-dot--arctic" aria-hidden="true"></span>
+          <span class="theme-label">Arctic</span>
+        </button>
+        <button type="button" class="theme-option-btn" role="radio" aria-checked="false" data-theme-choice="sand" data-theme-short="Sand">
+          <span class="theme-dot theme-dot--sand" aria-hidden="true"></span>
+          <span class="theme-label">Sand</span>
+        </button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="theme-switcher-trigger"
+      id="themeSwitcherBtn"
+      aria-expanded="false"
+      aria-controls="themePopover"
+    >
+      <span class="theme-trigger-dot" aria-hidden="true"></span>
+      <span class="theme-trigger-name" id="themeTriggerLabel">Navy</span>
+    </button>
+  </div>
+
   <!-- Подключение локальных скриптов -->
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/aos.js"></script>
-  <script src="js/custom.js?v=20"></script>
+  <script src="js/custom.js?v=33"></script>
 </body>
 </html>
