@@ -985,6 +985,180 @@ a {
   background: var(--border-subtle);
 }
 
+
+/* ================= ВАРИАНТ 2 ГЛАВНОГО ЭКРАНА: ФОНОВОЕ ВИДЕО (HERO VIDEO) ================= */
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background-color: var(--bg-950);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.hero-section--video {
+  background-image: none;
+  background-color: var(--bg-950);
+}
+
+.hero-section--video .hero-video-bg {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Оптическое смещение центрированного в кадре балкера в правую зону экрана (60%..80%),
+   чтобы судно и кильватерный след не перекрывались заголовком слева */
+.hero-video-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 134%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 35% 46%;
+  filter: contrast(1.04) saturate(1.05);
+}
+
+/* Адаптированный под яркое дневное море градиент: плотная подложка под текст слева + чистая вода и судно справа */
+.hero-section--video .hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--c-950), 0.90) 0%,
+      rgba(var(--c-920), 0.76) 34%,
+      rgba(var(--c-900), 0.34) 52%,
+      rgba(var(--c-900), 0.04) 66%,
+      rgba(var(--c-900), 0.0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(var(--c-950), 0.62) 0%,
+      rgba(var(--c-950), 0.06) 22%,
+      rgba(var(--c-950), 0.06) 76%,
+      var(--bg-950) 100%
+    );
+}
+
+:root[data-theme="arctic"] .hero-section--video .hero-overlay,
+:root[data-theme="sand"] .hero-section--video .hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--c-920), 0.96) 0%,
+      rgba(var(--c-920), 0.88) 36%,
+      rgba(var(--c-920), 0.42) 54%,
+      rgba(var(--c-920), 0.04) 68%,
+      rgba(var(--c-920), 0.0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(var(--c-950), 0.76) 0%,
+      rgba(var(--c-950), 0.08) 24%,
+      rgba(var(--c-950), 0.08) 76%,
+      var(--bg-950) 100%
+    );
+}
+
+.hero-section--video .hero-content {
+  max-width: 600px;
+}
+
+.hero-section--video .hero-title {
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.36);
+}
+
+.hero-section--video .hero-subtitle {
+  max-width: 545px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="arctic"] .hero-section--video .hero-title,
+:root[data-theme="arctic"] .hero-section--video .hero-subtitle,
+:root[data-theme="sand"] .hero-section--video .hero-title,
+:root[data-theme="sand"] .hero-section--video .hero-subtitle {
+  text-shadow: none;
+}
+
+.hero-section--video .hero-cta-group {
+  margin-bottom: 48px;
+}
+
+/* Стеклянная приборная панель преимуществ поверх движущейся воды */
+.hero-section--video .hero-stats-bar {
+  padding: 18px 24px;
+  gap: 22px;
+  background: rgba(var(--c-950), 0.58);
+  border: 1px solid var(--border-panel);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:root[data-theme="arctic"] .hero-section--video .hero-stats-bar,
+:root[data-theme="sand"] .hero-section--video .hero-stats-bar {
+  background: rgba(var(--c-950), 0.86);
+  box-shadow: var(--card-shadow);
+}
+
+@media (max-width: 1399px) and (min-width: 992px) {
+  .hero-section--video .hero-content {
+    max-width: 540px;
+  }
+}
+
+/* Компактный переключатель вариантов главного экрана (V1 Photo | V2 Video) в левом нижнем углу */
+.hero-variant-switcher {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: rgba(var(--c-900), 0.94);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.hero-variant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-variant-btn:hover {
+  color: var(--text-white);
+}
+
+.hero-variant-btn.active {
+  background: var(--btn-gold-bg);
+  color: var(--btn-dark-text);
+  box-shadow: 0 4px 12px rgba(var(--c-gold), 0.24);
+}
+
+.hero-variant-btn.active:hover {
+  color: var(--btn-dark-text);
+}
+
 /* ================= РАЗДЕЛ ABOUT US ================= */
 .about-section {
   position: relative;
@@ -2794,6 +2968,33 @@ a {
     gap: 22px;
   }
 
+  .hero-video-media {
+    width: 100%;
+    height: 100%;
+    object-position: 51.5% 46%;
+  }
+
+  .hero-section--video .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(var(--c-950), 0.72) 0%,
+        rgba(var(--c-920), 0.62) 45%,
+        rgba(var(--c-950), 0.88) 100%
+      );
+  }
+
+  :root[data-theme="arctic"] .hero-section--video .hero-overlay,
+  :root[data-theme="sand"] .hero-section--video .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(var(--c-950), 0.84) 0%,
+        rgba(var(--c-920), 0.78) 45%,
+        rgba(var(--c-920), 0.94) 100%
+      );
+  }
+
   .subpage-hero {
     padding: 120px 0 225px;
   }
@@ -2847,6 +3048,22 @@ a {
   .theme-switcher {
     right: 12px;
     bottom: 12px;
+  }
+
+  .hero-variant-switcher {
+    left: 12px;
+    bottom: 12px;
+    padding: 3px;
+  }
+
+  .hero-variant-btn {
+    padding: 6px 9px;
+    font-size: 0.71rem;
+  }
+
+  .hero-section--video .hero-stats-bar {
+    padding: 16px 18px;
+    width: 100%;
   }
 
   .cn-modal-dialog {

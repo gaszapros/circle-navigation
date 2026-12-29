@@ -388,4 +388,65 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 7. Переключатель вариантов главного экрана: V1 Photo (index.html) <-> V2 Video (index-video.html)
+  const heroSection = document.getElementById('heroSection');
+  const heroBgVideo = document.getElementById('heroBgVideo');
+  const heroVariantBtns = document.querySelectorAll('[data-hero-switch]');
+
+  if (heroSection && heroVariantBtns.length > 0) {
+    const applyHeroVariant = (variant, updateHistory = false) => {
+      const isVideo = variant === 'video';
+      heroSection.classList.toggle('hero-section--video', isVideo);
+      heroSection.setAttribute('data-hero-variant', isVideo ? 'video' : 'photo');
+
+      heroVariantBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-hero-switch') === (isVideo ? 'video' : 'photo');
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (heroBgVideo) {
+        if (isVideo) {
+          if (heroBgVideo.preload !== 'auto') {
+            heroBgVideo.preload = 'auto';
+          }
+          const playPromise = heroBgVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } else {
+          heroBgVideo.pause();
+        }
+      }
+
+      if (updateHistory && window.location.protocol !== 'file:') {
+        const targetFile = isVideo ? 'index-video.html' : 'index.html';
+        const hash = window.location.hash || '';
+        try {
+          window.history.replaceState(null, '', targetFile + hash);
+        } catch (e) {}
+      }
+    };
+
+    // Поддержка параметра ?hero=video или ?hero=photo, иначе берём дефолт текущей страницы
+    const params = new URLSearchParams(window.location.search);
+    const paramVariant = params.get('hero');
+    const defaultVariant =
+      paramVariant === 'video' || paramVariant === 'photo'
+        ? paramVariant
+        : heroSection.getAttribute('data-hero-variant') || 'photo';
+
+    applyHeroVariant(defaultVariant, false);
+
+    heroVariantBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        // Оставляем открытие в новой вкладке по Ctrl/Cmd/колесу мыши стандартным
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const targetVariant = btn.getAttribute('data-hero-switch');
+        applyHeroVariant(targetVariant, true);
+      });
+    });
+  }
 });
